@@ -16,8 +16,9 @@ if hasattr(sys.stdout, "reconfigure"):
     except Exception:
         pass
 
-console = Console()
+console = Console(record=True)
 DOCS_DIR = Path(__file__).resolve().parent / "docs"
+SCREENSHOTS_DIR = DOCS_DIR / "screenshots"
 
 
 def print_banner():
@@ -30,8 +31,12 @@ def print_banner():
     )
 
 
-def run_single_query(workflow: RAGWorkflow, query: str):
+def run_single_query(workflow: RAGWorkflow, query: str, export_svg_name: str | None = None) -> dict:
     """Execute pipeline for a single query and render rich visual output."""
+    if export_svg_name:
+        console.clear()
+        print_banner()
+
     console.print(f"\n[bold yellow]🔷 User Query:[/bold yellow] [bold white]{query}[/bold white]")
 
     with console.status("[bold green]Executing LangGraph multi-agent pipeline...", spinner="dots"):
@@ -72,17 +77,26 @@ def run_single_query(workflow: RAGWorkflow, query: str):
         )
     )
 
+    if export_svg_name:
+        SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
+        svg_file = SCREENSHOTS_DIR / f"{export_svg_name}.svg"
+        console.save_svg(str(svg_file), title=f"RAG System Output - {query}")
+        console.print(f"[bold green]✓ Exported SVG Terminal Screenshot:[/bold green] [underline]{svg_file}[/underline]")
+
+    return state
+
 
 def run_benchmark_and_artifacts(workflow: RAGWorkflow):
     """Run full benchmark suite and generate submission artifacts under docs/."""
     console.print("\n[bold green]🚀 Running Benchmark Suite & Generating Submission Artifacts...[/bold green]\n")
 
     results = []
-    for test_case in BENCHMARK_TEST_SUITE:
+    for idx, test_case in enumerate(BENCHMARK_TEST_SUITE, 1):
         query = test_case["query"]
-        console.print(f"[bold cyan]Processing:[/bold cyan] {query}")
+        console.print(f"[bold cyan]Processing Sample {idx}:[/bold cyan] {query}")
 
-        state = workflow.run(query)
+        svg_name = f"sample_run_{idx}_{test_case['category'].lower().replace(' ', '_').replace('/', '_')}"
+        state = run_single_query(workflow, query, export_svg_name=svg_name)
         chunks = state.get("retrieved_chunks", [])
         report = state.get("final_report", "")
         telemetry = state.get("telemetry", {})

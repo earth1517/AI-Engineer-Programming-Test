@@ -9,6 +9,21 @@ A production-grade, 2-agent Retrieval-Augmented Generation (RAG) system built wi
 
 ---
 
+## 📸 Final Output Screenshots (Test Deliverables)
+
+Below are the terminal screenshots capturing the live execution of the Data Retriever Agent (BM25 Engine) and Report Generator Agent (Gemini LLM) across sample queries:
+
+### Sample 1: International Travel Policy Query
+![Sample 1: International Travel Policy](docs/screenshots/sample_run_1_travel_policy.svg)
+
+### Sample 2: Remote Work & Ergonomic Allowance Query
+![Sample 2: Remote Work Allowance](docs/screenshots/sample_run_2_remote_work_allowance.svg)
+
+### Sample 3: Expense Reimbursement Query
+![Sample 3: Expense Reimbursement](docs/screenshots/sample_run_3_expense_reimbursement.svg)
+
+---
+
 ## ⚡ 1-Minute Quickstart
 
 ```bash
