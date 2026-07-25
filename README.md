@@ -6,26 +6,7 @@ A Retrieval-Augmented Generation (RAG) system built with **LangGraph** and **Goo
 > To review the candidate's thought process, architectural trade-offs, security considerations, and evaluation approach, please see:
 > * 📄 **[Candidate Thinking Process & Functional Design (FD)](docs/DESIGN_DECISIONS.md)**
 > * 📄 **[Technical Implementation Plan](docs/implementation_plan.md)**
-
----
-
-## ⚡ 1-Minute Quickstart
-
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
-
-# 2. Configure Gemini API Key (copy template)
-copy .env.example .env
-# Edit .env and set GEMINI_API_KEY=your_key_here
-
-# 3. Run automated tests (runs offline in <2s)
-pytest -v
-
-# 4. Launch interactive CLI or generate submission artifacts
-python main.py
-python main.py --generate-artifacts
-```
+> * 📄 **[Sample Benchmark Trace Log](docs/sample_runs.md)**
 
 ---
 
@@ -51,14 +32,6 @@ graph TD
 
 ---
 
-## 📄 Documentation Index for Evaluators
-
-* **[Candidate Functional Design & Thinking Process](docs/DESIGN_DECISIONS.md):** Deep-dive into architectural rationale, trade-off analysis, security safeguards, and data science evaluation philosophy.
-* **[Technical Implementation Plan](docs/implementation_plan.md):** Complete technical specifications, component contracts, and package design.
-* **[Sample Benchmark Trace Log](docs/sample_runs.md):** Auto-generated execution traces and evaluation metrics across benchmark test queries.
-
----
-
 ## 📸 Final Output Screenshots (Test Deliverables)
 
 Below are the terminal screenshots capturing the live execution of the Data Retriever Agent (BM25 Engine) and Report Generator Agent (Gemini LLM) across sample queries:
@@ -66,8 +39,22 @@ Below are the terminal screenshots capturing the live execution of the Data Retr
 ### Sample 1: International Travel Policy Query
 ![Sample 1: International Travel Policy](docs/screenshots/sample_run_1_travel_policy.svg)
 
-### Sample 2: Remote Work & Ergonomic Allowance Query
-![Sample 2: Remote Work Allowance](docs/screenshots/sample_run_2_remote_work_allowance.svg)
+---
 
-### Sample 3: Expense Reimbursement Query
-![Sample 3: Expense Reimbursement](docs/screenshots/sample_run_3_expense_reimbursement.svg)
+## ⚡ Quickstart
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Configure Gemini API Key (copy template)
+copy .env.example .env
+# Edit .env and set GEMINI_API_KEY=your_key_here
+
+# 3. Run automated tests (runs offline in <2s)
+pytest -v
+
+# 4. Launch interactive CLI or generate submission artifacts
+python main.py
+python main.py --generate-artifacts
+```

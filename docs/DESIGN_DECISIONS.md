@@ -1,6 +1,6 @@
 # Architecture & Design Rationale
 
-I designed this multi-agent RAG system to demonstrate production-grade software engineering, deterministic retrieval, and rigorous system evaluation. Below is my rationale for the key architectural choices made in this project.
+Below is my rationale for the key architectural choices made in this project.
 
 ---
 
