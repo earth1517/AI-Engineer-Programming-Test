@@ -1,6 +1,6 @@
 # Multi-Agent RAG System (LangGraph + Google Gemini)
 
-A production-grade, 2-agent Retrieval-Augmented Generation (RAG) system built with **LangGraph** and **Google Gemini**, featuring **100% local BM25 information retrieval** and strict enterprise grounding.
+A Retrieval-Augmented Generation (RAG) system built with **LangGraph** and **Google Gemini**, featuring **BM25 information retrieval** and strict enterprise grounding.
 
 > 📌 **NOTE FOR EVALUATORS:**
 > To review the candidate's thought process, architectural trade-offs, security considerations, and evaluation approach, please see:
