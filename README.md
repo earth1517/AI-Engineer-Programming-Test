@@ -3,8 +3,8 @@
 A Retrieval-Augmented Generation (RAG) system built with **LangGraph** and **Google Gemini**, featuring **BM25 information retrieval** and strict enterprise grounding.
 
 > 📌 **NOTE FOR EVALUATORS:**
-> To review the candidate's thought process, architectural trade-offs, security considerations, and evaluation approach, please see:
-> * 📄 **[Candidate Thinking Process & Functional Design (FD)](docs/DESIGN_DECISIONS.md)**
+> To review my thought process, trade-offs, security considerations, and evaluation approach, please see:
+> * 📄 **[My Thinking Process](docs/DESIGN_DECISIONS.md)**
 > * 📄 **[Technical Implementation Plan](docs/implementation_plan.md)**
 > * 📄 **[Sample Benchmark Trace Log](docs/sample_runs.md)**
 
@@ -26,13 +26,13 @@ graph TD
 ```
 
 ### Core Components:
-1. **Data Retriever Agent (Local BM25):** Pure-Python BM25 search engine with structural section chunking. **Zero external API calls** for retrieval.
+1. **Data Retriever Agent (Local BM25):** BM25 search engine with structural section chunking. **Zero external API calls** for retrieval.
 2. **Report Generator Agent (Google Gemini):** Synthesizes grounded Markdown reports. Returns explicit fallback (*"Information not available in the knowledge base."*) for out-of-domain queries.
 3. **Unified Evaluator (`src/rag_system/evaluator.py`):** Measures Retrieval Hit Rate @ K=3, reference-free Groundedness scores, and latency telemetry (ms/sec).
 
 ---
 
-## 📸 Final Output Screenshots (Test Deliverables)
+## 📸 Deliverables - Output Screenshots
 
 Below are the terminal screenshots capturing the live execution of the Data Retriever Agent (BM25 Engine) and Report Generator Agent (Gemini LLM) across sample queries:
 

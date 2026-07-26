@@ -8,8 +8,8 @@ Below is my rationale for the key architectural choices made in this project.
 * **Choice:** Structured the codebase as a modular Python package instead of a flat script.
 * **Rationale:** Establishes clear separation of concerns between raw data, core agent logic, automated tests, and submission documentation.
 
-### 2. 100% Local BM25 Information Retrieval
-* **Choice:** Built a custom, pure-Python BM25 (Best Matching 25) retriever with structural section chunking.
+### 2. BM25 Information Retrieval
+* **Choice:** Built a BM25 (Best Matching 25) retriever with structural section chunking.
 * **Rationale:** Eliminates external API dependencies and vector database overhead for a single policy file. It runs deterministically in sub-milliseconds (<1ms) and parses section headers (`# Policy Name`) to keep context blocks intact.
 
 ### 3. LangGraph Multi-Agent Orchestration
